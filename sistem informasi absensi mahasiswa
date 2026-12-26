@@ -1,0 +1,156 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// CLASS 1: MAHASISWA
+class Mahasiswa {
+public:
+    string nim;
+    string nama;
+
+    Mahasiswa(string n, string nm) {
+        nim = n;
+        nama = nm;
+    }
+
+    void tampilkanMahasiswa() {
+        cout << "NIM      : " << nim << endl;
+        cout << "Nama     : " << nama << endl;
+    }
+};
+
+// CLASS 2: DOSEN
+class Dosen {
+public:
+    string nidn;
+    string namaDosen;
+
+    Dosen(string id, string nama) {
+        nidn = id;
+        namaDosen = nama;
+    }
+};
+
+// CLASS 3: ABSENSI
+class Absensi {
+public:
+    Mahasiswa* mahasiswa;
+    string status;
+
+    Absensi(Mahasiswa* m, string s) {
+        mahasiswa = m;
+        status = s;
+    }
+
+    void tampilkanAbsensi() {
+        cout << mahasiswa->nama
+             << " - " << status << endl;
+    }
+};
+
+// CLASS 4: PERTEMUAN
+class Pertemuan {
+public:
+    int pertemuanKe;
+    vector<Absensi> daftarAbsensi;
+
+    Pertemuan(int p) {
+        pertemuanKe = p;
+    }
+
+    void tambahAbsensi(Mahasiswa* m, string status) {
+        daftarAbsensi.push_back(Absensi(m, status));
+    }
+
+    void tampilkanPertemuan() {
+        cout << "\nPertemuan ke-" << pertemuanKe << endl;
+
+        for (auto &a : daftarAbsensi) {
+            a.tampilkanAbsensi();
+        }
+    }
+};
+
+// CLASS 5: MATA KULIAH
+class MataKuliah {
+public:
+    string kodeMK;
+    string namaMK;
+    Dosen* dosen;
+    vector<Pertemuan> daftarPertemuan;
+
+    MataKuliah(string kode, string nama, Dosen* d) {
+        kodeMK = kode;
+        namaMK = nama;
+        dosen = d;
+    }
+
+    void tambahPertemuan(int p) {
+        daftarPertemuan.push_back(Pertemuan(p));
+    }
+
+    void tampilkanMataKuliah() {
+        cout << "\nMata Kuliah : " << namaMK << endl;
+        cout << "Kode MK     : " << kodeMK << endl;
+        cout << "Dosen       : " << dosen->namaDosen << endl;
+
+        for (auto &p : daftarPertemuan) {
+            p.tampilkanPertemuan();
+        }
+    }
+};
+
+// CLASS 6: SISTEM ABSENSI
+class SistemAbsensi {
+public:
+    void tampilkanJudul() {
+        cout << "================================\n";
+        cout << " SISTEM INFORMASI ABSENSI\n";
+        cout << " MAHASISWA\n";
+        cout << "================================\n";
+        cout << "Nama : MIS MAYUHA SUCI\n";
+    }
+
+    void tampilkanLaporan(MataKuliah &mk) {
+        mk.tampilkanMataKuliah();
+    }
+};
+
+// PROGRAM UTAMA
+int main() {
+
+    // Membuat objek mahasiswa
+    Mahasiswa m1("5520125013", "Mis Mayuha Suci");
+    Mahasiswa m2("5520125014", "Mahasiswa Kedua");
+
+    // Membuat objek dosen
+    Dosen d1("001", "Bapak Ahmad");
+
+    // Membuat objek mata kuliah
+    MataKuliah mk1("MK001", "Pemrograman C++", &d1);
+
+    // Membuat pertemuan
+    mk1.tambahPertemuan(1);
+
+    // Menambahkan data absensi
+    mk1.daftarPertemuan[0].tambahAbsensi(&m1, "Hadir");
+    mk1.daftarPertemuan[0].tambahAbsensi(&m2, "Izin");
+
+    // Membuat sistem absensi
+    SistemAbsensi sistem;
+
+    // Menampilkan laporan
+    sistem.tampilkanJudul();
+
+    cout << "\nDATA MAHASISWA\n";
+    m1.tampilkanMahasiswa();
+
+    cout << "\nLAPORAN ABSENSI";
+    sistem.tampilkanLaporan(mk1);
+
+    cout << "\n================================\n";
+    cout << "Program selesai.\n";
+
+    return 0;
+}
